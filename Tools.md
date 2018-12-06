@@ -1,8 +1,10 @@
 # Tools
 
-## APKInspector
+## [APKInspector](https://github.com/honeynet/apkinspector)
+GUI application for analyzing and reversing Android apps.
 
-## APKTool
+## [APKTool](https://ibotpeaches.github.io/Apktool/)
+"A tool for reverse engineering 3rd party, closed, binary Android apps. It can decode resources to nearly original form and rebuild them after making some modifications. It also makes working with an app easier because of the project like file structure and automation of some repetitive tasks like building apk, etc."
 
-## Smali
-
+## [smali](https://github.com/JesusFreke/smali)
+An assembler and disassembler for the dex format used by Android's JVM implementation, [dalvik](https://www.androidcentral.com/android-z-what-dalvik).
