@@ -1,0 +1,2 @@
+## 2018-12-17 Tools used
+The tools explored so far (APKTool and baksmali) are both necessary for de-compiling Android apps, exploring their source code and dalvik details, and then recompilation.  Both are easy to use for their specific tasks, however knowledge of Android is necessary to make meaningful changes to an app.
