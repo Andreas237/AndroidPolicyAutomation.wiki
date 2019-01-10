@@ -1,5 +1,3 @@
-# Journal
-
 ## Week of 2019-01-07
 * Android Studio:
   * Created DecompileTestProject app
@@ -12,6 +10,10 @@
 
 *_To Do_*:
 * Draft swap code based on [this paper](https://www.usenix.org/system/files/conference/usenixsecurity17/sec17-tian.pdf).
+
+
+
+
 
 ## Week of 2018-12-17
 ### Tools used
