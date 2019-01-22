@@ -26,10 +26,10 @@
     * Figure 2: Define Randomized Device ID
       * obtain International Mobile Equipment Identity (IMEI):
         * Must add READ_PHONE_STATE permission to the manifest
-        * string id = getImei() // [ref here](https://developer.android.com/reference/android/telephony/TelephonyManager#getImei(int))
+        * `string id = getImei()` // [ref here](https://developer.android.com/reference/android/telephony/TelephonyManager#getImei(int))
       * obtain Type Allocation Code (TAC) [see here](https://en.wikipedia.org/wiki/International_Mobile_Equipment_Identity)
       * 6 digit pseudorandom number (serial)
-      * return checksum = TAC + serial + checksum(TAC,serial)
+      * `return checksum = TAC + serial + checksum(TAC,serial)`
     * Figure 3: PRI for limiting the accelerometer
       * Info on max values of the accelerometer [here](https://stackoverflow.com/questions/12739143/android-accelerometer-max-values)
       * Android page on the accelerometer, and all motion sensors [here](https://developer.android.com/guide/topics/sensors/sensors_motion#sensors-motion-accel)
