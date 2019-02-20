@@ -1,14 +1,25 @@
 Welcome to the AndroidPolicyAutomation wiki!
 
-# About
-This project aims to automate the process of translating Institutional Review Board policies to Android policies.
+# About/Problem Statement
+Android is the most commonly used mobile operating platform, reaching 85% of the mobile market in 2018 ([Gartner 2018](https://en.wikipedia.org/wiki/Mobile_operating_system#cite_note-61)).  Users can download apps from Google itself, or turn to alternative markets such as Amazon, Baidu, or Samsung, to name a few.
+Google utilizes _Bouncer_ to scan the app store and flag malicious apps.  It is not close to [100% successful](https://krebsonsecurity.com/2013/03/mobile-malcoders-pay-to-google-play/#more-19254).  With no serious security apparatus in place developers can easily package malware and submit it to the app marketplaces.
 
 
+# Hypothesis
+With a huge user base and low oversight the Android marketplaces are ripe for abuse.  Our hypothesis is that apps are gathering more information than the users knowingly permit.
 
-# Technical Approach
+# Experiment
+The basic idea is to investigate a number of Android applications and test whether their UI gathers information beyond what the user permits.
 
-## Progress Write-ups
-Find write-ups on work done and the insights that follow.
+## [Technical Approach](https://github.com/Andreas237/AndroidPolicyAutomation/wiki/Technical_Approach)
+Get an APK file.  Reverse engineer it.  Analyze its behaviour.
 
 ## [Tools](https://github.com/Andreas237/AndroidPolicyAutomation/wiki/Tools)
 Find a list of the tools used in the project here.
+
+## [Project Log](https://github.com/Andreas237/AndroidPolicyAutomation/wiki/Project_Log)
+See the log of work done, hurdles, and insights.
+
+
+# Reading List
+See the papers that inspired this project.

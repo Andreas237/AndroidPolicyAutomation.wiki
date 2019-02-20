@@ -1,3 +1,20 @@
+## Week 2019-02-11
+* Read up on [Google's privacy policy](https://policies.google.com/privacy). What can they, and conceivably others, collect?
+  * They see everything.  Check out your [activity log](https://myactivity.google.com/myactivity)...
+* Get an app.
+  * Tried using [BlueStacks](https://www.bluestacks.com) for Mac, but kept getting the error "not compatible with your device"
+  * [ApkExtractor](https://play.google.com/store/apps/details?id=com.ext.ui&hl=en_US) from Google Play worked.  Downloaded it to the phone, and extract the APKs for [_RT News_](https://play.google.com/store/apps/details?id=com.rt.mobile.english) and _ApkExtractor_
+* Get the `.jar` and `.class` files from the apps
+  * [Dex2Jar](https://play.google.com/store/apps/details?id=com.rt.mobile.english) did the charm.  [Apktool](https://ibotpeaches.github.io/Apktool/) works nicely as well
+  * Android_Research/ExtractedJars/{FileName_Directory} with:
+    `>> unzip RT_News.jar`
+    `>> unzip Apk_Extractor.jar`
+    * RT News has a lot of content
+    * APK Extractor is simpler, seems less well documented
+
+* Learn how apps are built
+  * Google created a [Udacity course](https://classroom.udacity.com/courses/ud834) to explain the process of creating an app in Android Studio.  It describes the files in decent detail, and technically curt, however they do have a bit of meaningless conversation.
+
 ## Week of 2019-01-21
 * [Android Unique IDs Best Practices](https://developer.android.com/training/articles/user-data-ids)
   * Best Practices
