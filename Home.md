@@ -11,15 +11,15 @@ With a huge user base and low oversight the Android marketplaces are ripe for ab
 # Experiment
 The basic idea is to investigate a number of Android applications and test whether their UI gathers information beyond what the user permits.
 
-## [Technical Approach](https://github.com/Andreas237/AndroidPolicyAutomation/wiki/Technical_Approach)
+## [Technical Approach](https://github.com/Andreas237/AndroidPolicyAutomation/wiki/TechnicalApproach)
 Get an APK file.  Reverse engineer it.  Analyze its behaviour.
 
 ## [Tools](https://github.com/Andreas237/AndroidPolicyAutomation/wiki/Tools)
 Find a list of the tools used in the project here.
 
-## [Project Log](https://github.com/Andreas237/AndroidPolicyAutomation/wiki/Project_Log)
+## [Project Log](https://github.com/Andreas237/AndroidPolicyAutomation/wiki/ProjectLog)
 See the log of work done, hurdles, and insights.
 
 
-# Reading List
+# [Reading List](https://github.com/Andreas237/AndroidPolicyAutomation/wiki/Reading)
 See the papers that inspired this project.
