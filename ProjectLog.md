@@ -1,3 +1,48 @@
+## Week of 2019-02-25
+* Find "dangerous APIs."
+  * [*Permissions*](https://developer.android.com/guide/topics/permissions/overview) are meant to protect user privacy. _"Android apps must request permission to access sensitive user data... Depending on the feature, the system might grant the permission automatically or might prompt the user to approve the request."_
+    * Permissions granted in _mainfest_
+    * Permissions that _"don't pose much risk to user privacy"_ are granted automatically, otherwise the user is prompted.
+    * _Dangerous__ permissions like __SEND_SMS__ require explicit permission from the user.
+  * Could use [Lint](https://developer.android.com/studio/write/lint) for static Analysis.  It offers security checks and is designed for Android.
+  * [List of dangerous permissions](https://stackoverflow.com/questions/36936914/list-of-android-permissions-normal-permissions-and-dangerous-permissions-in-api) from stackoverflow.  Won't be useful is they aren't in the manifest...  Must find their use in UI code.
+* Try Jianfeng's script against some policy docs. Result:
+  * Copied privacy policies to _ExamplePolicies/_
+    * Skipped Sleep Health App since it is iPhone only
+  * Need to get AllenNLP on my Mac, but pip is a mess.  Going to re-install OSx... Messed up my python installation when I started working with HomeBrew and MacPorts.  Going with virtualenv only this time.
+* Android Studio:
+  * Starting on Udacity [_Developing Android Apps_](https://classroom.udacity.com/courses/ud851) since it's more developer focused.
+    * Created the app shell _FavoriteToys_
+
+## Week of 2019-02-18
+* Updated [Tools](https://github.com/Andreas237/AndroidPolicyAutomation/wiki/Tools): reviewed Dr. Tian's presentation again to find tools I may have missed.  Looked into [Santoku Linux](https://santoku-linux.com/about-santoku/) as an all-in-one toolbox.
+* Updated [Project Log](https://github.com/Andreas237/AndroidPolicyAutomation/wiki/ProjectLog): Formatted prior work, and updated links
+* Added the [Reading List](https://github.com/Andreas237/AndroidPolicyAutomation/wiki/Reading): Cited the papers, added summary information etc..
+* Generally updated the content.
+* Worked through Android UI tutorials.
+* Phone call with Dr. Tian, Dr. Zhuang, and A. Slovacek:
+  * Apps to review:
+    * [Huawei Health](https://play.google.com/store/apps/details?id=com.huawei.health)
+    * [Postpartum Depression ACT](https://play.google.com/store/apps/details?id=com.pactforcure.app), provided by UNC for research
+    * [Samsung Health](https://www.samsung.com/us/account/privacy-policy/)
+    * [Sleep Health App](https://www.sleephealth.org/sleephealthapp/), which is a research app
+  * Where to look for privacy policies:
+    * When an app is installed it should display a privacy policy (CA, USA now requires it)
+    * Check the app provider's website
+    * Google: app name + privacy policy
+  * Discussion:
+    * Don't need to limit ourselves to research apps (hence Huawei and Samsung)
+    * Use Jianfeng's policy tool
+    * Only look at non-obfuscated apps
+    * Goal: find policies that are violated with the UI
+    * Identifying Code to Review:
+      * Look for code that will help from the paper's we read
+        * open source
+        * email authors
+      * Look into UI resources (from papers)
+    * Issues: reach out to Dr. Tian
+
+
 ## Week 2019-02-11
 * Read up on [Google's privacy policy](https://policies.google.com/privacy). What can they, and conceivably others, collect?
   * They see everything.  Check out your [activity log](https://myactivity.google.com/myactivity)...
@@ -5,7 +50,7 @@
   * Tried using [BlueStacks](https://www.bluestacks.com) for Mac, but kept getting the error "not compatible with your device"
   * [ApkExtractor](https://play.google.com/store/apps/details?id=com.ext.ui&hl=en_US) from Google Play worked.  Downloaded it to the phone, and extract the APKs for [_RT News_](https://play.google.com/store/apps/details?id=com.rt.mobile.english) and _ApkExtractor_
 * Get the `.jar` and `.class` files from the apps
-  * [Dex2Jar](https://play.google.com/store/apps/details?id=com.rt.mobile.english) did the charm.  [Apktool](https://ibotpeaches.github.io/Apktool/) works nicely as well
+  * [Dex2Jar](https://github.com/pxb1988/dex2jar) did the charm.  [Apktool](https://ibotpeaches.github.io/Apktool/) works nicely as well
   * Android_Research/ExtractedJars/{FileName_Directory} with:
     `>> unzip RT_News.jar`
     `>> unzip Apk_Extractor.jar`
@@ -20,11 +65,11 @@
   * Best Practices
     * Recommend using *Instance ID* for a unique identifier of an application, rather than a device ID.
       Recommendation 2 is to create a unique *Global Unique ID* (_GUID_) at install time.
-    * *Avoid Hardware IDs* such as IMEI or Android ID (SSAID)
-    * *Advertising ID* should be used for user profiling
+    * **Avoid Hardware IDs** such as IMEI or Android ID (SSAID)
+    * **Advertising ID** should be used for user profiling
       * _Limited Ad Tracking_ flag should be respected/used to avoid collecting PII
-    * *Use Instance ID or GUID whenever possible* except to detect payment fraud and for telephony.
-    * *SafetyNet API* is the easiest way to determine if a device genuine without infringing on privacy.
+    * **Use Instance ID or GUID whenever possible** except to detect payment fraud and for telephony.
+    * **SafetyNet API** is the easiest way to determine if a device genuine without infringing on privacy.
   * Working with instance and GUID:
     * Persist as long as the app is installed
     * Provide better privacy than non-resettable hardware IDs
@@ -56,7 +101,7 @@
 
 ## Week of 2019-01-07
 * Android Reading:
-  * Android Studio Workflow [here](https://developer.android.com/studio/workflow) is *_very_* helpful
+  * Android Studio Workflow [here](https://developer.android.com/studio/workflow) is **_very_** helpful
   * [Android Security Tips](https://developer.android.com/training/articles/security-tips)
   * [Android Security in general](https://developer.android.com/work/dpc/security)
 * Android Studio:
@@ -71,7 +116,7 @@
   * Perission_Patching_Example.docx: Demonstrates how permissions would be added/removed
 
 
-*_To Do_*:
+**To Do**:
 * Draft swap code based on [this paper](https://www.usenix.org/system/files/conference/usenixsecurity17/sec17-tian.pdf).
 
 
