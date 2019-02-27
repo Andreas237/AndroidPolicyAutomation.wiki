@@ -13,6 +13,9 @@ GUI application for analyzing and reversing Android apps. Static analysis.
 ## [DroidBox](https://code.google.com/archive/p/droidbox/)
 DroidBox is developed to offer dynamic analysis of Android applications.
 
+## [Jad](https://varaneckas.com/jad/)
+Used to decompile Java `.class` files into `.java` files
+
 ## [smali](https://github.com/JesusFreke/smali)
 An assembler and disassembler for the dex format used by Android's JVM implementation, [dalvik](https://www.androidcentral.com/android-z-what-dalvik). Static analysis.
 

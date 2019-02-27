@@ -1,6 +1,9 @@
 ## Week of 2019-02-25
 * Find "dangerous APIs."
   * [*Permissions*](https://developer.android.com/guide/topics/permissions/overview) are meant to protect user privacy. _"Android apps must request permission to access sensitive user data... Depending on the feature, the system might grant the permission automatically or might prompt the user to approve the request."_
+    * **DANGEROUS** Permissions are:
+      * Granted by the user at install time for API level 22 (Android 5.1.1) and below
+      * Granted by the user when the app is run for API level 23 (Android 6.0) and up
     * Permissions granted in _mainfest_
     * Permissions that _"don't pose much risk to user privacy"_ are granted automatically, otherwise the user is prompted.
     * _Dangerous__ permissions like __SEND_SMS__ require explicit permission from the user.
@@ -14,7 +17,10 @@
 * Try Jianfeng's script against some policy docs. Result:
   * Copied privacy policies to _ExamplePolicies/_
     * Skipped Sleep Health App since it is iPhone only
-  * Need to get AllenNLP on my Mac, but pip is a mess.  Going to re-install OSx... Messed up my python installation when I started working with HomeBrew and MacPorts.  Going with virtualenv only this time.
+  * ~~Need to get AllenNLP on my Mac, but pip is a mess.  Going to re-install OSx... Messed up my python installation when I started working with HomeBrew and MacPorts.  Going with virtualenv only this time.~~
+  * Need to use **pip** with Python 3.  In my configuration pip3 is associated with Python 3 distros.  Figured that out by building a Dockerfile.
+    * Dockerfile going to run a Santoku Linux instance so we'll have uniform tooling
+
 * Android Studio:
   * Starting on Udacity [_Developing Android Apps_](https://classroom.udacity.com/courses/ud851) since it's more developer focused.
     * Created the app shell _FavoriteToys_
