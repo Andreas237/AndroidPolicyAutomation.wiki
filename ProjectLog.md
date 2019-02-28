@@ -7,8 +7,9 @@
   * Could use [Lint](https://developer.android.com/studio/write/lint) for static Analysis.  It offers security checks and is designed for Android.
   * [List of dangerous permissions](https://stackoverflow.com/questions/36936914/list-of-android-permissions-normal-permissions-and-dangerous-permissions-in-api) from stackoverflow.  Won't be useful is they aren't in the manifest...  Must find their use in UI code.
   * Android Reading:
-    * [_Android Permission Best Practices_](https://developer.android.com/training/permissions/usage-notes)
-    * [_Android Static Analysis_](https://developer.android.com/studio/write/lint) (in Android Studio)
+    * [Buttons and the functions behind them](https://developer.android.com/guide/topics/ui/controls/button)
+    * [Android Permission Best Practices](https://developer.android.com/training/permissions/usage-notes)
+    * [Android Static Analysis](https://developer.android.com/studio/write/lint) (in Android Studio)
     * [Android Packages](https://developer.android.com/reference/packages.html) **find the API packages!**
     * [Android Requesting App Permissions](https://developer.android.com/training/permissions/requesting#normal-dangerous) How, when where
 * Try Jianfeng's script against some policy docs. Result:
