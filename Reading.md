@@ -8,4 +8,4 @@
 
 **[SmartDroid](http://faculty.cs.tamu.edu/guofei/paper/SmartDroid-SPSM12.pdf): an Automatic System for Revealing UI-basedTrigger Conditions in Android Applications (2012)**  Starting point to understand how systems use the UI to detect malice.
 
-**[ViewDroid](http://www.cse.psu.edu/~sxz16/papers/viewdroid.pdf): Towards Obfuscation-Resilient MobileApplication Repackaging Detection (2014)** Technique to scan many apps, determining if they are repackaged, and finally determine if they are repackaged with ad libraries or malware.  An extension of SmartDroid.
+**[ViewDroid](http://www.cse.psu.edu/~sxz16/papers/viewdroid.pdf): Towards Obfuscation-Resilient MobileApplication Repackaging Detection (2014)** Technique to scan many apps, determining if they are repackaged, and finally determine if they are repackaged with ad libraries or malware.  An extension of SmartDroid.  Code can be found on Heqing Hunag's [page](https://sites.google.com/site/heqingpsu/).
