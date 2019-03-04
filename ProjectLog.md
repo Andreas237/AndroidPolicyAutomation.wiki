@@ -1,3 +1,10 @@
+## Week of 2019-03-03
+
+* Monday:
+  * Modified Jianfeng's script to take a file as input.  Another script is needed to parse the output into JSON. Emailed Jianfeng requesting that.
+  * Started reading on [FlowDroid](https://blogs.uni-paderborn.de/sse/tools/flowdroid/). I haven't used static analysis tools so it's a bit overwhelming.  I understand the purpose of it, but need to see it in action.  The related [these](http://tuprints.ulb.tu-darmstadt.de/5937/7/Thesis.pdf) has a bunch of clarifying information.  Tomorrow I'll try to apply it to an app.
+  * Found tools [DroidBench](https://github.com/secure-software-engineering/DroidBench) and [DroidSafe](https://mit-pac.github.io/droidsafe-src/).  They both seem helpful, but I need to focus on FlowDroid first.
+
 ## Week of 2019-02-25
 * Find "dangerous APIs."
   * [*Permissions*](https://developer.android.com/guide/topics/permissions/overview) are meant to protect user privacy. _"Android apps must request permission to access sensitive user data... Depending on the feature, the system might grant the permission automatically or might prompt the user to approve the request."_
