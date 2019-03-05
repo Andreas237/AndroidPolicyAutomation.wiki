@@ -1,5 +1,9 @@
 ## Week of 2019-03-03
 
+* Tuesday:
+  * Watched a video on how to use Soot
+  * Installing FlowDroid based on [these instructions](https://github.com/secure-software-engineering/soot-infoflow-android/wiki)
+
 * Monday:
   * Modified Jianfeng's script to take a file as input.  Another script is needed to parse the output into JSON. Emailed Jianfeng requesting that.
   * Started reading on [FlowDroid](https://blogs.uni-paderborn.de/sse/tools/flowdroid/). I haven't used static analysis tools so it's a bit overwhelming.  I understand the purpose of it, but need to see it in action.  The related [these](http://tuprints.ulb.tu-darmstadt.de/5937/7/Thesis.pdf) has a bunch of clarifying information.  Tomorrow I'll try to apply it to an app.
