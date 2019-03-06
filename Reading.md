@@ -4,7 +4,7 @@
 
 **[Google's Privacy Policy](https://policies.google.com/privacy)**: Good information on what can be collected.
 
-**[Mobile and IoT Security](https://docs.google.com/presentation/d/1XiMCVVrzsVfNnWDQdvEGWo7dOgiYekIvid5DE7OGpXs/edit#slide=id.g150544670c_2_31)** Introduction malware, static and dynamic analysis tools,
+**[Mobile and IoT Security](https://docs.google.com/presentation/d/1XiMCVVrzsVfNnWDQdvEGWo7dOgiYekIvid5DE7OGpXs/edit#slide=id.g150544670c_2_31)** Introduction malware, static and dynamic analysis tools, by Dr. Tian.
 
 **[SmartDroid](http://faculty.cs.tamu.edu/guofei/paper/SmartDroid-SPSM12.pdf): an Automatic System for Revealing UI-basedTrigger Conditions in Android Applications (2012)**  Starting point to understand how systems use the UI to detect malice.
 
