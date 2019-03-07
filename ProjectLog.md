@@ -1,4 +1,14 @@
 ## Week of 2019-03-03
+* Thursday:
+  * Continuing with the [directions](https://github.com/secure-software-engineering/soot-infoflow-android/wiki)
+    * **Running FlowDroid**
+    * From directory where soot-inflow **.jars** are: java -Xmx4g -cp soot-trunk.jar:soot-infoflow.jar:soot-infoflow-android.jar:slf4j-api-1.7.5.jar:slf4j-simple-1.7.5.jar:axml-2.0.jar soot.jimple.infoflow.android.TestApps.Test "/Users/andreasslovacek/Development/ResearchAsst2019/AndroidPolicyAutomation/TestApks/Health_com.huawei.health.apk" /Users/andreasslovacek/Library/Android/sdk/platforms
+    * Missing a **.jar**, _Error: Unable to initialize main class soot.jimple.infoflow.android.TestApps.Test_
+  * Started reading the FlowDroid paper
+    * Pros
+      * DroidBench gives it a good measure
+  * Call with Dr. Tian and Dr. Zhuang
+    * Will update tomorrow, gist: learn FlowDroid
 
 * Tuesday:
   * Watched a video on how to use Soot
