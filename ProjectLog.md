@@ -1,8 +1,11 @@
 ## Week of 2019-03-10
+* Tuesday
+  * Error from yesterday was with my version of **Java**: the command *__javax__* was deprecated in v9 and beyond.  [Open JavaFX](https://openjfx.io/index.html) is the recommended path forward. This didn't work, and the same error is occurring.  Older versions of Java still have the problem reported. Will test several solutions tomorrow.
 * Monday:
   * Command `soot-inflow andreasslovacek$ java -Xmx4g -cp sootclasses-trunk-jar-with-dependencies.jar:soot-infoflow.jar:soot-infoflow-android.jar:slf4j-api-1.7.5.jar:slf4j-simple-1.7.5.jar:axml-2.0.jar soot.jimple.infoflow.android.TestApps.Test "/Users/andreasslovacek/Development/ResearchAsst2019/AndroidPolicyAutomation/TestApks/Health_com.huawei.health.apk" /Users/andreasslovacek/Library/Android/sdk/platforms` from `/Users/andreasslovacek/Development/Libraries/soot-inflow` throws a new exception
   * to do: troubleshoot `slf4j`
   * [Related issue in Github](https://github.com/Sable/soot/issues/1051)
+  * Also read this https://github.com/ylimit/APK_CG/issues/1
 
 ## Week of 2019-03-03
 * Thursday:
