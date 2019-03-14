@@ -25,6 +25,12 @@
     `java -jar /Users/andreasslovacek/Development/Libraries/FlowDroid/soot-infoflow-cmd/target/soot-infoflow-cmd-jar-with-dependencies.jar \
     -a ResearchAsst2019/AndroidPolicyAutomation/TestApks/Health_com.huawei.health.apk \
     -p /Users/andreasslovacek/Library/Android/sdk/platforms/ -s /Users/andreasslovacek/Development/Libraries/FlowDroid_SourcesSinks_TraintWrappers_Callbacks/SourcesAndSinks.txt`
+  * References
+    * [FlowDroid](https://github.com/secure-software-engineering/FlowDroid) front page
+    * [SureFire](https://search.maven.org/artifact/org.apache.maven.plugins/maven-surefire-plugin/2.22.1/maven-plugin) plugin  
+    * [Issue #112](https://github.com/secure-software-engineering/FlowDroid/issues/112): can't execute FlowDroid 2.70
+
+
 * Tuesday
   * Error from yesterday was with my version of **Java**: the command *__javax__* was deprecated in v9 and beyond.  [Open JavaFX](https://openjfx.io/index.html) is the recommended path forward. This didn't work, and the same error is occurring.  Older versions of Java still have the problem reported. Will test several solutions tomorrow.
 * Monday:
