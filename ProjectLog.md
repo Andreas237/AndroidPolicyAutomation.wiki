@@ -1,4 +1,30 @@
 ## Week of 2019-03-10
+* Wednesday
+  * Maven Install
+    * Set JAVA_HOME in ~/.bash_profile.  Undo if the error doesn't advance. WORKED!  Now Soot error
+    * Soot error popping up now.  Apparently the instructions on the main page are incorrect...  To note:
+      * [FlowDroid Issue regarding old Soot](https://github.com/secure-software-engineering/FlowDroid/issues/102) recommends [mainpage commands](https://github.com/secure-software-engineering/FlowDroid#running-the-command-line-tool).
+      * Downloaded FlowDroid 2.7.1 jars [here](https://github.com/secure-software-engineering/FlowDroid/releases).
+      * **Building The Tool With Maven** needs
+        * `export ANDROID_JARS=/Users/andreasslovacek/Library/Android/sdk`
+        * `export DROIDBENCH=/Users/andreasslovacek/Development/Libraries/DroidBench`
+        * `export JAVA_HOME=/Library/Java/JavaVirtualMachines/jdk1.8.0_191.jdk/Contents/Home/`
+    * Maven Install seems to have succeeded.  I was following the wrong steps before...
+      1. Install [Android Studio](https://developer.android.com/studio/), and the SDK in particular
+      2. Clone the [FlowDroid repo](https://github.com/secure-software-engineering/FlowDroid)
+      3. Clone [DroidBench repo](https://github.com/secure-software-engineering/DroidBench)
+      4. Do the exports:
+        * `export ANDROID_JARS=/Users/andreasslovacek/Library/Android/sdk`
+        * `export DROIDBENCH=/Users/andreasslovacek/Development/Libraries/DroidBench`
+        * `export JAVA_HOME=/Library/Java/JavaVirtualMachines/jdk1.8.0_191.jdk/Contents/Home/`
+      5. Follow the **Building The Tool With Maven** instructions
+        * Error: surefire plugin. Attempt: update version to ~~latest~~ 2.22.1 in CentralRepo. Resolved.
+        * **FAILED- re-run `mv install` from `/Users/andreasslovacek/Development/Libraries/FlowDroid**`
+  * CLI Run
+    * Worked.  Use this command
+    `java -jar /Users/andreasslovacek/Development/Libraries/FlowDroid/soot-infoflow-cmd/target/soot-infoflow-cmd-jar-with-dependencies.jar \
+    -a ResearchAsst2019/AndroidPolicyAutomation/TestApks/Health_com.huawei.health.apk \
+    -p /Users/andreasslovacek/Library/Android/sdk/platforms/ -s /Users/andreasslovacek/Development/Libraries/FlowDroid_SourcesSinks_TraintWrappers_Callbacks/SourcesAndSinks.txt`
 * Tuesday
   * Error from yesterday was with my version of **Java**: the command *__javax__* was deprecated in v9 and beyond.  [Open JavaFX](https://openjfx.io/index.html) is the recommended path forward. This didn't work, and the same error is occurring.  Older versions of Java still have the problem reported. Will test several solutions tomorrow.
 * Monday:
