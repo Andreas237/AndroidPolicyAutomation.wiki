@@ -1,21 +1,28 @@
+## Week of 2019-03-17
+* Monday
+  * Submitting an issue with the Maven build.   After reading through the surefire reports there are a number of APKs referenced in FlowDroid that aren't in the latest DroidBench.
+  [Issue here](https://github.com/secure-software-engineering/FlowDroid/issues/136).
+  * Contributor recommended using the **_develop_** build for **DroidBench**.  Switched to that, but received an old error after trying `mvn install`.
+  * Replaced the **_pom.xml_** that I updated with the current pom in **FlowDroid**.  **_Failed: realized that the files the tests are looking for are in a `DroidBench/apk/` however FlowDroid is looking in `DroidBench/`.  Moved all the files to `DroidBench/`, running the install again.  ~~Will update the FlowDroid code ([see here](https://github.com/secure-software-engineering/FlowDroid/tree/master/soot-infoflow-android/test/soot/jimple/infoflow/android/test/droidBench)) if this works.~~
+  * Appended `/apk` to `export DROIDBENCH=/Users/andreasslovacek/Development/Libraries/DroidBench/apk`
+  * Need to install Android SDKs 17-19.  Do so in **Android Studio** > **Configure**, updated the path to the jars `export ANDROID_JARS=/Users/andreasslovacek/Library/Android/sdk/platforms`
+  * **_mvn install_ success**
 ## Week of 2019-03-10
+* Thursday
+  * Troubleshoot Maven build, reading through closed issues.  Nothing yet.
 * Wednesday
   * Maven Install
     * Set JAVA_HOME in ~/.bash_profile.  Undo if the error doesn't advance. WORKED!  Now Soot error
     * Soot error popping up now.  Apparently the instructions on the main page are incorrect...  To note:
       * [FlowDroid Issue regarding old Soot](https://github.com/secure-software-engineering/FlowDroid/issues/102) recommends [mainpage commands](https://github.com/secure-software-engineering/FlowDroid#running-the-command-line-tool).
       * Downloaded FlowDroid 2.7.1 jars [here](https://github.com/secure-software-engineering/FlowDroid/releases).
-      * **Building The Tool With Maven** needs
-        * `export ANDROID_JARS=/Users/andreasslovacek/Library/Android/sdk`
-        * `export DROIDBENCH=/Users/andreasslovacek/Development/Libraries/DroidBench`
-        * `export JAVA_HOME=/Library/Java/JavaVirtualMachines/jdk1.8.0_191.jdk/Contents/Home/`
     * Maven Install seems to have succeeded.  I was following the wrong steps before...
       1. Install [Android Studio](https://developer.android.com/studio/), and the SDK in particular
       2. Clone the [FlowDroid repo](https://github.com/secure-software-engineering/FlowDroid)
       3. Clone [DroidBench repo](https://github.com/secure-software-engineering/DroidBench)
       4. Do the exports:
-        * `export ANDROID_JARS=/Users/andreasslovacek/Library/Android/sdk`
-        * `export DROIDBENCH=/Users/andreasslovacek/Development/Libraries/DroidBench`
+        * `export ANDROID_JARS=/Users/andreasslovacek/Library/Android/sdk/platforms`
+        * `export DROIDBENCH=/Users/andreasslovacek/Development/Libraries/DroidBench/apk`
         * `export JAVA_HOME=/Library/Java/JavaVirtualMachines/jdk1.8.0_191.jdk/Contents/Home/`
       5. Follow the **Building The Tool With Maven** instructions
         * Error: surefire plugin. Attempt: update version to ~~latest~~ 2.22.1 in CentralRepo. Resolved.
@@ -23,13 +30,13 @@
   * CLI Run
     * Worked.  Use this command
     `java -jar /Users/andreasslovacek/Development/Libraries/FlowDroid/soot-infoflow-cmd/target/soot-infoflow-cmd-jar-with-dependencies.jar \
-    -a ResearchAsst2019/AndroidPolicyAutomation/TestApks/Health_com.huawei.health.apk \
+    -a /Users/andreasslovacek/Development/ResearchAsst2019/AndroidPolicyAutomation/TestApks/Health_com.huawei.health.apk \
     -p /Users/andreasslovacek/Library/Android/sdk/platforms/ -s /Users/andreasslovacek/Development/Libraries/FlowDroid_SourcesSinks_TraintWrappers_Callbacks/SourcesAndSinks.txt`
   * References
     * [FlowDroid](https://github.com/secure-software-engineering/FlowDroid) front page
     * [SureFire](https://search.maven.org/artifact/org.apache.maven.plugins/maven-surefire-plugin/2.22.1/maven-plugin) plugin  
     * [Issue #112](https://github.com/secure-software-engineering/FlowDroid/issues/112): can't execute FlowDroid 2.70
-    
+
 
 
 * Tuesday
