@@ -1,0 +1,58 @@
+# Installing FlowDroid
+2019-03-19
+
+### Instructions in order
+Install [Maven](#Maven "Goto Maven")
+Install [Android](#Android-Studio "Goto Android-Studio") Studio and SDK Manager
+Clone into [DroidBench](#DroidBench "Goto DroidBench")
+Clone into [FlowDroid](#FlowDroid "Goto FlowDroid")
+Run the [CLI-Only](#CLI-Only "Goto CLI-Only") if you like
+[Build-with-Maven](#Build-with-Maven "Goto Build-with-Maven")
+
+
+
+
+## Maven
+
+Install [Apache Maven](https://maven.apache.org/) in order to build the full FlowDroid suite.  This can be skipped if running the [command line only](#CLI-Only "Goto CLI-Only") version.
+
+
+
+## Android-Studio
+
+FlowDroid uses several of the SDKs available with Android Studio.  Download Android Studio from the [official website](https://developer.android.com/studio/).
+
+After you've install Android Studio start it up and enter the **_Configure_** > **_SDK Manager_** menu.  Download SDKs 16-20 at the minimum.  Building FlowDroid with Maven references these SDKs during testing.  
+
+
+
+## DroidBench
+
+Clone into [DroidBench](https://github.com/secure-software-engineering/DroidBench).  DroidBench is the test suite for FlowDroid.
+
+
+
+## FlowDroid
+
+Clone into the [FlowDroid repository](https://github.com/secure-software-engineering/FlowDroid) on Github.  This downloads the necessary `.jar` files needed to run FlowDroid from the CLI, and build with Maven.
+
+
+### Sources and Sinks
+
+You can create your own, or use the file provided in the **FlowDroid** repository in the **_soot-infoflow-android_** directory.
+
+
+
+## CLI-Only
+Run the following command:
+```
+java -jar soot-infoflow-cmd/target/soot-infoflow-cmd-jar-with-dependencies.jar \
+    -a <APK File> \
+    -p <Android JAR folder> \
+    -s <SourcesSinks file>
+```
+
+## Build-with-Maven
+
+Find your Android Jars folder.  You can find this by starting Android Studio, going to  **_Configure_** > **_SDK Manager_**, noting the **_SDK Location_**, and then appending `platforms/`.  This is where the SDKs were downloaded.
+`EXPORT ANDROIRD_JARS=<android sdk location/platforms/`
