@@ -96,7 +96,7 @@ Structure a command like the one [CLI-Only](#CLI-Only "Goto CLI-Only").
 
 
 
-~~java -jar /Users/andreasslovacek/Development/Libraries/FlowDroid/soot-infoflow-android/target/soot-infoflow-android-classes.jar soot.jimple.infoflow.android.TestApps.Test \
+~~java -jar /Users/andreasslovacek/Development/Libraries/FlowDroid/soot-infoflow-android/target/soot-infoflow-android-classes.jar \
 -a /Users/andreasslovacek/Development/ResearchAsst2019/AndroidPolicyAutomation/TestApks/Health_com.huawei.health.apk \
 -p /Users/andreasslovacek/Library/Android/sdk/platforms \
 -s /Users/andreasslovacek/Development/Libraries/FlowDroid/soot-infoflow-android/SourcesAndSinks.txt~~

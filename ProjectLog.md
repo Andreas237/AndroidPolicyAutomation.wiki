@@ -1,4 +1,15 @@
 ## Week of 2019-03-17
+* Wednesday
+  * Submitting an issue with my command formatted as:
+  ```
+  java -jar <path to FlowDroid>/soot-infoflow-android-classes.jar soot.jimple.infoflow.android.TestApps.Test \
+  -a <APK path> \
+  -p <path to Android SDK>/platforms \
+  -s <path to sources and sinks>/SourcesAndSinks.txt
+  ```
+* Tuesday
+  * Couldn't get the command to run...  Tried a variety of ways, looked through the other issues.  Source of soot for cmd is very clear; android version clearly lacks the class.  It is evident in `pom.xml` so I am missing something.
+  * Added [FlowDroid Install](https://github.com/Andreas237/AndroidPolicyAutomation/wiki/FlowDroid_Install) page
 * Monday
   * Submitting an issue with the Maven build.   After reading through the surefire reports there are a number of APKs referenced in FlowDroid that aren't in the latest DroidBench.
   [Issue here](https://github.com/secure-software-engineering/FlowDroid/issues/136).
