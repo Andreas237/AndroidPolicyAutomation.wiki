@@ -2,12 +2,12 @@
 2019-03-19
 
 ### Instructions in order
-Install [Maven](#Maven "Goto Maven")
-Install [Android](#Android-Studio "Goto Android-Studio") Studio and SDK Manager
-Clone into [DroidBench](#DroidBench "Goto DroidBench")
-Clone into [FlowDroid](#FlowDroid "Goto FlowDroid")
-Run the [CLI-Only](#CLI-Only "Goto CLI-Only") if you like
-[Build-with-Maven](#Build-with-Maven "Goto Build-with-Maven")
+1 Install [Maven](#Maven "Goto Maven")
+2 Install [Android](#Android-Studio "Goto Android-Studio") Studio and SDK Manager
+3 Clone into [DroidBench](#DroidBench "Goto DroidBench")
+4 Clone into [FlowDroid](#FlowDroid "Goto FlowDroid")
+5 Run the [CLI-Only](#CLI-Only "Goto CLI-Only") if you like
+6 [Build-with-Maven](#Build-with-Maven "Goto Build-with-Maven")
 
 
 
@@ -39,7 +39,7 @@ Clone into the [FlowDroid repository](https://github.com/secure-software-enginee
 
 ### Sources and Sinks
 
-You can create your own, or use the file provided in the **FlowDroid** repository in the **_soot-infoflow-android_** directory.
+You can create your own, or use the file provided in the **FlowDroid** repository in the `soot-infoflow-android/` directory.
 
 
 
@@ -47,12 +47,24 @@ You can create your own, or use the file provided in the **FlowDroid** repositor
 Run the following command:
 ```
 java -jar soot-infoflow-cmd/target/soot-infoflow-cmd-jar-with-dependencies.jar \
-    -a <APK File> \
+    -a <APK File to Analyze> \
     -p <Android JAR folder> \
     -s <SourcesSinks file>
 ```
 
+Finding your **_Android Jar Folder_** described in [Build-with-Maven](#Build-with-Maven "Goto Build-with-Maven").
+
 ## Build-with-Maven
 
-Find your Android Jars folder.  You can find this by starting Android Studio, going to  **_Configure_** > **_SDK Manager_**, noting the **_SDK Location_**, and then appending `platforms/`.  This is where the SDKs were downloaded.
-`EXPORT ANDROIRD_JARS=<android sdk location/platforms/`
+Find your Android Jars folder.  You can find this by starting Android Studio, going to  **_Configure_** > **_SDK Manager_**, noting the **_SDK Location_**, and then appending `/platforms`.  This is where the SDKs were downloaded.
+
+
+Next you need to set `DROIDBENCH` for your environment.  Notice that wherever you cloned DroidBench there is a directory called `apks/`.
+
+
+Finally, from the FlowDroid directory run:
+```
+export ANDROIRD_JARS=<android sdk location/platforms
+export DROIDBENCH=<path to droidbench>/apks
+mvn install
+```
