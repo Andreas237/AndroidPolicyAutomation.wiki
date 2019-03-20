@@ -1,7 +1,8 @@
 # Installing FlowDroid
 2019-03-19
 
-### Instructions in order
+### Instructions
+1 Follow These in Order
   1 Install [Maven](#Maven "Goto Maven")
   2 Install [Android](#Android-Studio "Goto Android-Studio") Studio and SDK Manager
   3 Clone into [DroidBench](#DroidBench "Goto DroidBench")
