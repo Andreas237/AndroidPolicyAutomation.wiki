@@ -2,12 +2,12 @@
 2019-03-19
 
 ### Instructions in order
-1 Install [Maven](#Maven "Goto Maven")
-2 Install [Android](#Android-Studio "Goto Android-Studio") Studio and SDK Manager
-3 Clone into [DroidBench](#DroidBench "Goto DroidBench")
-4 Clone into [FlowDroid](#FlowDroid "Goto FlowDroid")
-5 Run the [CLI-Only](#CLI-Only "Goto CLI-Only") if you like
-6 [Build-with-Maven](#Build-with-Maven "Goto Build-with-Maven")
+  1 Install [Maven](#Maven "Goto Maven")
+  2 Install [Android](#Android-Studio "Goto Android-Studio") Studio and SDK Manager
+  3 Clone into [DroidBench](#DroidBench "Goto DroidBench")
+  4 Clone into [FlowDroid](#FlowDroid "Goto FlowDroid")
+  5 Run the [CLI-Only](#CLI-Only "Goto CLI-Only") if you like
+  6 [Build-with-Maven](#Build-with-Maven "Goto Build-with-Maven")
 
 
 
@@ -49,7 +49,7 @@ Clone into the [FlowDroid repository](https://github.com/secure-software-enginee
 
 ### Sources and Sinks
 
-A default file is provided in the **FlowDroid** repository, in the `soot-infoflow-android/` directory.  You can reference any source-sink file.
+A default file is provided in the `<FlowDroid Directory>/soot-infoflow-android/` directory.  You can reference any source-sink file.
 
 
 
@@ -80,9 +80,23 @@ Set `ANDRROID_JARS` for your environment. Find your Android SDKs folder by start
 Next you need to set `DROIDBENCH` for your environment.  Notice that wherever you cloned DroidBench there is a directory called `apks/`.
 
 
-Finally, from the FlowDroid directory run:
+Finally, from `<FlowDroid Directory>`, where `pom.xml` is located, run:
 ```
 export ANDRROID_JARS=<android sdk location/platforms
 export DROIDBENCH=<path to droidbench>/apks
 mvn install
 ```
+
+On my Macbook Pro 2015 it took about 15 minutes to run.  You will find newly compiled `.jar` in
+```
+<FlowDroid Directory>/soot-infoflow-android/target
+```
+
+Structure a command like the one [CLI-Only](#CLI-Only "Goto CLI-Only").
+
+
+
+~~java -jar /Users/andreasslovacek/Development/Libraries/FlowDroid/soot-infoflow-android/target/soot-infoflow-android-classes.jar soot.jimple.infoflow.android.TestApps.Test \
+-a /Users/andreasslovacek/Development/ResearchAsst2019/AndroidPolicyAutomation/TestApks/Health_com.huawei.health.apk \
+-p /Users/andreasslovacek/Library/Android/sdk/platforms \
+-s /Users/andreasslovacek/Development/Libraries/FlowDroid/soot-infoflow-android/SourcesAndSinks.txt~~
