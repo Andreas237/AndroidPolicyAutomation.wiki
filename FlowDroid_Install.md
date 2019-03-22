@@ -106,4 +106,4 @@ java -jar soot-infoflow-cmd-jar-with-dependencies.jar \
 ```
 
 FlowDroid provides a `--help` command
-`java -jar soot-infoflow-cmd-jar-with-dependencies.jar --help`
+```java -jar soot-infoflow-cmd-jar-with-dependencies.jar --help```
