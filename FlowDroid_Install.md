@@ -8,6 +8,7 @@
   4. Clone into [FlowDroid](#FlowDroid "Goto FlowDroid")
   5. Run the [CLI-Only](#CLI-Only "Goto CLI-Only") if you like
   6. [Build-with-Maven](#Build-with-Maven "Goto Build-with-Maven")
+  7. [Usage](#Usage "Goto Usage")
 
 
 
@@ -92,11 +93,17 @@ On my Macbook Pro 2015 it took about 15 minutes to run.  You will find newly com
 <FlowDroid Directory>/soot-infoflow-android/target
 ```
 
-Structure a command like the one [CLI-Only](#CLI-Only "Goto CLI-Only").
 
 
+## Usage
 
-~~java -jar /Users/andreasslovacek/Development/Libraries/FlowDroid/soot-infoflow-android/target/soot-infoflow-android-classes.jar \
--a /Users/andreasslovacek/Development/ResearchAsst2019/AndroidPolicyAutomation/TestApks/Health_com.huawei.health.apk \
--p /Users/andreasslovacek/Library/Android/sdk/platforms \
--s /Users/andreasslovacek/Development/Libraries/FlowDroid/soot-infoflow-android/SourcesAndSinks.txt~~
+Run the `jar` against an `apk`, let FlowDroid know where your Android SDKs are, and where the sources and sinks file is.
+```
+java -jar soot-infoflow-cmd-jar-with-dependencies.jar \
+-a Health_com.huawei.health.apk \
+-p Android/sdk/platforms \
+-s FlowDroid/soot-infoflow-android/SourcesAndSinks.txt
+```
+
+FlowDroid provides a `--help` command
+`java -jar soot-infoflow-cmd-jar-with-dependencies.jar --help`

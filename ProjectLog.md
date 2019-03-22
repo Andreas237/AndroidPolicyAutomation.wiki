@@ -1,4 +1,14 @@
 ## Week of 2019-03-17
+* Friday
+  * Ran against Huawei health and am working on understanding the output.
+  * Using `java -jar soot-infoflow-cmd-jar-with-dependencies.jar --help` has a ton of info
+  * My command
+  ```
+  java -jar /Users/andreasslovacek/Development/Libraries/FlowDroid/soot-infoflow-cmd/target/soot-infoflow-cmd-jar-with-dependencies.jar \
+  -a /Users/andreasslovacek/Development/ResearchAsst2019/AndroidPolicyAutomation/TestApks/Health_com.huawei.health.apk \
+  -p /Users/andreasslovacek/Library/Android/sdk/platforms \
+  -s /Users/andreasslovacek/Development/Libraries/FlowDroid/soot-infoflow-android/SourcesAndSinks.txt
+  ```
 * Wednesday
   * Submitting an issue with my command formatted as:
   ```
