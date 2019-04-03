@@ -1,3 +1,23 @@
+## Week of 2019-03-31
+  * __SourcesAndSinks.txt__
+    * Lots commented out. Most due to duplicate results of some sort or another
+    * Easy to read, but I'm not familiar enough with all the packages to know what they are pulling for
+    * _Next Step_:
+      1. Find a package that takes user input, not already in the file
+      2. Write Source/sink entry for that package
+  * __AndroidCallbacks.txt__
+    * Not a lot of detail on what the file is, but reading `Issues` shows that it is mandatory
+    * Referenced [`android.view.inputmethod`](https://developer.android.com/reference/android/view/inputmethod/package-summary)
+      * Not typically used, instead it recommends apps use `TextView` and `EditText`
+      * _Next Step_:
+        1. Check where `TextView`/`EditText` is in the SourceSink/AndroidCallbacks files
+        2. Add `TextView`/`EditText` to SourceSink/AndroidCallbacks if not there
+
+## Week of 2019-03-24
+  * Spring Break.
+  * FlowDroid running, completed the _Install_ page
+    * Install instructions not working for Dr. Zhuang.  Need to try start-finish on my machine and troubleshoot.
+
 ## Week of 2019-03-17
 * Friday
   * Ran against Huawei health and am working on understanding the output.
