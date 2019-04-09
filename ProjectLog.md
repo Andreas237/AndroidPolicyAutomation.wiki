@@ -1,3 +1,26 @@
+## Week of 2019-04-07
+  * Monday
+    * Save output from FlowDroid
+    * Run FlowDroid on APKs:  
+        1.
+          ```
+          java -Xmx1024m -jar /Users/andreasslovacek/Development/Libraries/FlowDroid/soot-infoflow-cmd/target/soot-infoflow-cmd-jar-with-dependencies.jar \
+          -a /Users/andreasslovacek/Development/APKs/iRobot_com.irobot.home.apk \
+          -p /Users/andreasslovacek/Library/Android/sdk/platforms \
+          -s /Users/andreasslovacek/Development/Libraries/FlowDroid/soot-infoflow-android/SourcesAndSinks.txt \
+          -o ~/Downloads/iRobot_com.txt
+          ```
+        2. Leaks by app:
+          * Ibotta 4
+          * Shopkick 15
+          * RT News 0
+          * Huawei Health 5
+          * PACT Health 0
+          * LibreVox 13
+          * iRobot 3
+    * Thoughts: Each app has a number of classes which FlowDroid ignores. Maybes these are good starting points.
+
+
 ## Week of 2019-03-31
   * __SourcesAndSinks.txt__
     * Lots commented out. Most due to duplicate results of some sort or another
