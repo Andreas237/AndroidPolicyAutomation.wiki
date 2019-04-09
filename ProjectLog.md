@@ -1,6 +1,5 @@
 ## Week of 2019-04-07
   * Monday
-    * Save output from FlowDroid
     * Run FlowDroid on APKs:  
         1.
           ```
@@ -18,7 +17,9 @@
           * PACT Health 0
           * LibreVox 13
           * iRobot 3
-    * Thoughts: Each app has a number of classes which FlowDroid ignores. Maybes these are good starting points.
+      * Thoughts: Each app has a number of classes which FlowDroid ignores. Maybes these are good starting points.
+      * Save output from FlowDroid
+    * Used the generic Source-Sink file, not XML.  Only changed memory used
 
 
 ## Week of 2019-03-31
