@@ -1,7 +1,30 @@
 ## Week of 2019-04-07
+  * Tuesday
+    * Read papers referencing SmartDroid, the goal being to find a newer/available tool for analysis.
+        * Taint Analysis Papers to follow-up on [DroidInfer](https://www.cs.rpi.edu/~milanova/docs/DroidInfer.pdf) [Android Taint Flow Analysis for App Sets](https://www.cs.cmu.edu/~wklieber/papers/soap2014-didfail.pdf)
+        * [LibD](http://delivery.acm.org.libproxy.uccs.edu/10.1145/3100000/3097409/p335-li.pdf?ip=128.198.6.196&id=3097409&acc=ACTIVE%20SERVICE&key=B63ACEF81C6334F5%2EBE54B6F0117A5174%2E4D4702B0C3E38B35%2E4D4702B0C3E38B35&__acm__=1554829735_168c522d2044be4737667c3c9724dc08): seems interesting for finding similarities in 3rd party libraries.
+        * [DroidBot](http://delivery.acm.org.libproxy.uccs.edu/10.1145/3100000/3098352/p23-li.pdf?ip=128.198.6.196&id=3098352&acc=ACTIVE%20SERVICE&key=B63ACEF81C6334F5%2EBE54B6F0117A5174%2E4D4702B0C3E38B35%2E4D4702B0C3E38B35&__acm__=1554831001_d7656c603e672b9d0ff73a2bbf6ba037) for generating UI testing.
+        * [Static Reference Analysis for GUI Objects in AndroidSoftware](http://delivery.acm.org.libproxy.uccs.edu/10.1145/2550000/2544159/p143-rountev.pdf?ip=128.198.6.196&id=2544159&acc=ACTIVE%20SERVICE&key=B63ACEF81C6334F5%2EBE54B6F0117A5174%2E4D4702B0C3E38B35%2E4D4702B0C3E38B35&__acm__=1554831184_b25614db23a0e8dc1d4027feef912c4b) Static GUI analysis tool for Android with high precision.
+    * [Monkey](https://developer.android.com/studio/test/monkey) Android Test Suite simulates user input
+    * Runs with XML source/sink:
+      1 ```
+        java -Xmx1024m -jar /Users/andreasslovacek/Development/Libraries/FlowDroid/soot-infoflow-cmd/target/soot-infoflow-cmd-jar-with-dependencies.jar \
+        -a /Users/andreasslovacek/Development/APKs/LibriVox_app.librivox.android.apk \
+        -p /Users/andreasslovacek/Library/Android/sdk/platforms \
+        -s /Users/andreasslovacek/Development/Libraries/FlowDroid/soot-infoflow-android/testAPKs/SourceSinkDefinitions/sourcesAndSinks.xml \
+        -o ~/Downloads/LibriVox_app.txt
+        ```
+      2 Leaks by app:
+        * Ibotta
+        * Shopkick
+        * RT News
+        * Huawei Health
+        * PACT Health
+        * LibreVox 0
+        * iRobot 0
   * Monday
     * Run FlowDroid on APKs:  
-        1.
+        1
           ```
           java -Xmx1024m -jar /Users/andreasslovacek/Development/Libraries/FlowDroid/soot-infoflow-cmd/target/soot-infoflow-cmd-jar-with-dependencies.jar \
           -a /Users/andreasslovacek/Development/APKs/iRobot_com.irobot.home.apk \
@@ -9,7 +32,7 @@
           -s /Users/andreasslovacek/Development/Libraries/FlowDroid/soot-infoflow-android/SourcesAndSinks.txt \
           -o ~/Downloads/iRobot_com.txt
           ```
-        2. Leaks by app:
+        2 Leaks by app:
           * Ibotta 4
           * Shopkick 15
           * RT News 0
