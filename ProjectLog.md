@@ -1,4 +1,13 @@
 ## Week of 2019-04-07
+  * Friday
+    * Review the output of tests so far.  Do they contain information on what packages had leaks? If so those packages will be added to my `SourceSinksViews.xml` as test/practice cases.
+    * Backtrack on apps we've FlowDroided, look into their source manually and find patterns. Are there any similarities, and any UI involved?
+      * Dr Tian "demystifying hidden privacy settings" reduces the number of possible paths from one view to the next
+      * Add src/snk for more views?  Add some from .txt to .xml from easiest out file
+  * Thursday
+    * Sources and Sinks: continued reading on them.  Having trouble understanding how to build one.
+  * Wednesday
+    * Read about taint analysis + sources and sinks
   * Tuesday
     * Read papers referencing SmartDroid, the goal being to find a newer/available tool for analysis.
         * Taint Analysis Papers to follow-up on [DroidInfer](https://www.cs.rpi.edu/~milanova/docs/DroidInfer.pdf) [Android Taint Flow Analysis for App Sets](https://www.cs.cmu.edu/~wklieber/papers/soap2014-didfail.pdf)
@@ -8,13 +17,14 @@
     * [Monkey](https://developer.android.com/studio/test/monkey) Android Test Suite simulates user input
     * Runs with XML source/sink:
       1 ```
-        java -Xmx1024m -jar /Users/andreasslovacek/Development/Libraries/FlowDroid/soot-infoflow-cmd/target/soot-infoflow-cmd-jar-with-dependencies.jar \
-        -a /Users/andreasslovacek/Development/APKs/LibriVox_app.librivox.android.apk \
-        -p /Users/andreasslovacek/Library/Android/sdk/platforms \
-        -s /Users/andreasslovacek/Development/Libraries/FlowDroid/soot-infoflow-android/testAPKs/SourceSinkDefinitions/sourcesAndSinks.xml \
+        java -Xmx1024m -jar ~/Development/Libraries/FlowDroid/soot-infoflow-cmd/target/soot-infoflow-cmd-jar-with-dependencies.jar \
+        -a ~/Development/APKs/LibriVox_app.librivox.android.apk \
+        -p ~/Library/Android/sdk/platforms \
+        -s ~/Development/Libraries/FlowDroid/soot-infoflow-android/testAPKs/SourceSinkDefinitions/sourcesAndSinks.xml \
         -o ~/Downloads/LibriVox_app.txt
         ```
-      2 Leaks by app:
+      2 Leaks by app: **nothing interesting to report**
+        ~~
         * Ibotta
         * Shopkick
         * RT News
@@ -22,14 +32,15 @@
         * PACT Health
         * LibreVox 0
         * iRobot 0
+        ~~
   * Monday
     * Run FlowDroid on APKs:  
         1
           ```
-          java -Xmx1024m -jar /Users/andreasslovacek/Development/Libraries/FlowDroid/soot-infoflow-cmd/target/soot-infoflow-cmd-jar-with-dependencies.jar \
-          -a /Users/andreasslovacek/Development/APKs/iRobot_com.irobot.home.apk \
-          -p /Users/andreasslovacek/Library/Android/sdk/platforms \
-          -s /Users/andreasslovacek/Development/Libraries/FlowDroid/soot-infoflow-android/SourcesAndSinks.txt \
+          java -Xmx1024m -jar ~/Development/Libraries/FlowDroid/soot-infoflow-cmd/target/soot-infoflow-cmd-jar-with-dependencies.jar \
+          -a ~/Development/APKs/iRobot_com.irobot.home.apk \
+          -p ~/Library/Android/sdk/platforms \
+          -s ~/Development/Libraries/FlowDroid/soot-infoflow-android/SourcesAndSinks.txt \
           -o ~/Downloads/iRobot_com.txt
           ```
         2 Leaks by app:
@@ -71,10 +82,10 @@
   * Using `java -jar soot-infoflow-cmd-jar-with-dependencies.jar --help` has a ton of info
   * My command
   ```
-  java -jar /Users/andreasslovacek/Development/Libraries/FlowDroid/soot-infoflow-cmd/target/soot-infoflow-cmd-jar-with-dependencies.jar \
-  -a /Users/andreasslovacek/Development/ResearchAsst2019/AndroidPolicyAutomation/TestApks/Health_com.huawei.health.apk \
-  -p /Users/andreasslovacek/Library/Android/sdk/platforms \
-  -s /Users/andreasslovacek/Development/Libraries/FlowDroid/soot-infoflow-android/SourcesAndSinks.txt
+  java -jar ~/Development/Libraries/FlowDroid/soot-infoflow-cmd/target/soot-infoflow-cmd-jar-with-dependencies.jar \
+  -a ~/Development/ResearchAsst2019/AndroidPolicyAutomation/TestApks/Health_com.huawei.health.apk \
+  -p ~/Library/Android/sdk/platforms \
+  -s ~/Development/Libraries/FlowDroid/soot-infoflow-android/SourcesAndSinks.txt
   ```
 * Wednesday
   * Submitting an issue with my command formatted as:
@@ -92,8 +103,8 @@
   [Issue here](https://github.com/secure-software-engineering/FlowDroid/issues/136).
   * Contributor recommended using the **_develop_** build for **DroidBench**.  Switched to that, but received an old error after trying `mvn install`.
   * Replaced the **_pom.xml_** that I updated with the current pom in **FlowDroid**.  **_Failed: realized that the files the tests are looking for are in a `DroidBench/apk/` however FlowDroid is looking in `DroidBench/`.  Moved all the files to `DroidBench/`, running the install again.  ~~Will update the FlowDroid code ([see here](https://github.com/secure-software-engineering/FlowDroid/tree/master/soot-infoflow-android/test/soot/jimple/infoflow/android/test/droidBench)) if this works.~~
-  * Appended `/apk` to `export DROIDBENCH=/Users/andreasslovacek/Development/Libraries/DroidBench/apk`
-  * Need to install Android SDKs 17-19.  Do so in **Android Studio** > **Configure**, updated the path to the jars `export ANDROID_JARS=/Users/andreasslovacek/Library/Android/sdk/platforms`
+  * Appended `/apk` to `export DROIDBENCH=~/Development/Libraries/DroidBench/apk`
+  * Need to install Android SDKs 17-19.  Do so in **Android Studio** > **Configure**, updated the path to the jars `export ANDROID_JARS=~/Library/Android/sdk/platforms`
   * **_mvn install_ success**
 ## Week of 2019-03-10
 * Thursday
@@ -109,17 +120,17 @@
       2. Clone the [FlowDroid repo](https://github.com/secure-software-engineering/FlowDroid)
       3. Clone [DroidBench repo](https://github.com/secure-software-engineering/DroidBench)
       4. Do the exports:
-        * `export ANDROID_JARS=/Users/andreasslovacek/Library/Android/sdk/platforms`
-        * `export DROIDBENCH=/Users/andreasslovacek/Development/Libraries/DroidBench/apk`
+        * `export ANDROID_JARS=~/Library/Android/sdk/platforms`
+        * `export DROIDBENCH=~/Development/Libraries/DroidBench/apk`
         * `export JAVA_HOME=/Library/Java/JavaVirtualMachines/jdk1.8.0_191.jdk/Contents/Home/`
       5. Follow the **Building The Tool With Maven** instructions
         * Error: surefire plugin. Attempt: update version to ~~latest~~ 2.22.1 in CentralRepo. Resolved.
-        * **FAILED- re-run `mv install` from `/Users/andreasslovacek/Development/Libraries/FlowDroid**`
+        * **FAILED- re-run `mv install` from `~/Development/Libraries/FlowDroid**`
   * CLI Run
     * Worked.  Use this command
-    `java -jar /Users/andreasslovacek/Development/Libraries/FlowDroid/soot-infoflow-cmd/target/soot-infoflow-cmd-jar-with-dependencies.jar \
-    -a /Users/andreasslovacek/Development/ResearchAsst2019/AndroidPolicyAutomation/TestApks/Health_com.huawei.health.apk \
-    -p /Users/andreasslovacek/Library/Android/sdk/platforms/ -s /Users/andreasslovacek/Development/Libraries/FlowDroid_SourcesSinks_TraintWrappers_Callbacks/SourcesAndSinks.txt`
+    `java -jar ~/Development/Libraries/FlowDroid/soot-infoflow-cmd/target/soot-infoflow-cmd-jar-with-dependencies.jar \
+    -a ~/Development/ResearchAsst2019/AndroidPolicyAutomation/TestApks/Health_com.huawei.health.apk \
+    -p ~/Library/Android/sdk/platforms/ -s ~/Development/Libraries/FlowDroid_SourcesSinks_TraintWrappers_Callbacks/SourcesAndSinks.txt`
   * References
     * [FlowDroid](https://github.com/secure-software-engineering/FlowDroid) front page
     * [SureFire](https://search.maven.org/artifact/org.apache.maven.plugins/maven-surefire-plugin/2.22.1/maven-plugin) plugin  
@@ -130,7 +141,7 @@
 * Tuesday
   * Error from yesterday was with my version of **Java**: the command *__javax__* was deprecated in v9 and beyond.  [Open JavaFX](https://openjfx.io/index.html) is the recommended path forward. This didn't work, and the same error is occurring.  Older versions of Java still have the problem reported. Will test several solutions tomorrow.
 * Monday:
-  * Command `soot-inflow andreasslovacek$ java -Xmx4g -cp sootclasses-trunk-jar-with-dependencies.jar:soot-infoflow.jar:soot-infoflow-android.jar:slf4j-api-1.7.5.jar:slf4j-simple-1.7.5.jar:axml-2.0.jar soot.jimple.infoflow.android.TestApps.Test "/Users/andreasslovacek/Development/ResearchAsst2019/AndroidPolicyAutomation/TestApks/Health_com.huawei.health.apk" /Users/andreasslovacek/Library/Android/sdk/platforms` from `/Users/andreasslovacek/Development/Libraries/soot-inflow` throws a new exception
+  * Command `soot-inflow andreasslovacek$ java -Xmx4g -cp sootclasses-trunk-jar-with-dependencies.jar:soot-infoflow.jar:soot-infoflow-android.jar:slf4j-api-1.7.5.jar:slf4j-simple-1.7.5.jar:axml-2.0.jar soot.jimple.infoflow.android.TestApps.Test "~/Development/ResearchAsst2019/AndroidPolicyAutomation/TestApks/Health_com.huawei.health.apk" ~/Library/Android/sdk/platforms` from `~/Development/Libraries/soot-inflow` throws a new exception
   * to do: troubleshoot `slf4j`
   * [Related issue in Github](https://github.com/Sable/soot/issues/1051)
   * Also read this https://github.com/ylimit/APK_CG/issues/1
@@ -139,7 +150,7 @@
 * Thursday:
   * Continuing with the [directions](https://github.com/secure-software-engineering/soot-infoflow-android/wiki)
     * **Running FlowDroid**
-    * From directory where soot-inflow **.jars** are: java -Xmx4g -cp soot-trunk.jar:soot-infoflow.jar:soot-infoflow-android.jar:slf4j-api-1.7.5.jar:slf4j-simple-1.7.5.jar:axml-2.0.jar soot.jimple.infoflow.android.TestApps.Test "/Users/andreasslovacek/Development/ResearchAsst2019/AndroidPolicyAutomation/TestApks/Health_com.huawei.health.apk" /Users/andreasslovacek/Library/Android/sdk/platforms
+    * From directory where soot-inflow **.jars** are: java -Xmx4g -cp soot-trunk.jar:soot-infoflow.jar:soot-infoflow-android.jar:slf4j-api-1.7.5.jar:slf4j-simple-1.7.5.jar:axml-2.0.jar soot.jimple.infoflow.android.TestApps.Test "~/Development/ResearchAsst2019/AndroidPolicyAutomation/TestApks/Health_com.huawei.health.apk" ~/Library/Android/sdk/platforms
     * Missing a **.jar**, _Error: Unable to initialize main class soot.jimple.infoflow.android.TestApps.Test_
   * Started reading the FlowDroid paper
     * Pros

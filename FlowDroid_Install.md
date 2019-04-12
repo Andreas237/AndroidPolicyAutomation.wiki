@@ -99,10 +99,11 @@ On my Macbook Pro 2015 it took about 15 minutes to run.  You will find newly com
 
 Run the `jar` against an `apk`, let FlowDroid know where your Android SDKs are, and where the sources and sinks file is.
 ```
-java -jar soot-infoflow-cmd-jar-with-dependencies.jar \
--a Health_com.huawei.health.apk \
--p Android/sdk/platforms \
--s FlowDroid/soot-infoflow-android/SourcesAndSinks.txt
+java -Xmx1024m -jar ~/Development/Libraries/FlowDroid/soot-infoflow-cmd/target/soot-infoflow-cmd-jar-with-dependencies.jar \
+-a ~/Development/APKs/iRobot_com.irobot.home.apk \
+-p ~/Library/Android/sdk/platforms \
+-s ~/Development/Libraries/FlowDroid/soot-infoflow-android/SourcesAndSinks.txt \
+-o ~/Downloads/iRobot_com.txt
 ```
 
 FlowDroid provides a `--help` command
