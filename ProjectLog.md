@@ -1,3 +1,9 @@
+## Week of 2019-04-14
+  * Tuesday
+    * Make Ibotta output readable
+    * Updating `decompile.sh` to have documentation and work more generally.
+    * Updated through **Part 1**
+
 ## Week of 2019-04-07
   * Friday
     * Review the output of tests so far.  Do they contain information on what packages had leaks? If so those packages will be added to my `SourceSinksViews.xml` as test/practice cases.
