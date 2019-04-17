@@ -1,4 +1,13 @@
 ## Week of 2019-04-14
+  * Wednesday
+    * Read [GroddDroid: a Gorilla for Triggering Malicious Behaviors](http://kharon.gforge.inria.fr/grodddroid.html)
+      * Simulates UI input since some malware is loaded dynamically based on UI inputs
+      * References packages that are commonly used as sinks.
+    * [GPFInder](http://kharon.gforge.inria.fr/gpfinder.html) will be interesting once it is available
+    * Continue decompilation automation
+      * `clean.sh` and `decompile.sh` working.
+      * Started reading sources code in Ibotta to get a sense of the structure
+        and look at sketchy packages.
   * Tuesday
     * Make Ibotta output readable
     * Updating `decompile.sh` to have documentation and work more generally.

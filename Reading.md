@@ -2,9 +2,12 @@
 
 **[Finding Unknown Malice in 10 Seconds](https://www.usenix.org/system/files/conference/usenixsecurity15/sec15-paper-chen-kai.pdf):  Mass Vetting for New Threats at  the Google-Play Scale (2015)**  Technique to quickly scan apps and determine if they are repackaged versions of other apps. Ad libraries are whitelisted, allowing processing to focus on other libraries.  An extension of ViewDroid.
 
-**[FlowDroid: Precise Context, Flow, Field, Object-sensitiveand Lifecycle-aware Taint Analysis for Android Apps](https://www.bodden.de/pubs/far+14flowdroid.pdf)**: 
+**[FlowDroid: Precise Context, Flow, Field, Object-sensitiveand Lifecycle-aware Taint Analysis for Android Apps](https://www.bodden.de/pubs/far+14flowdroid.pdf)**:
 
 **[Google's Privacy Policy](https://policies.google.com/privacy)**: Good information on what can be collected.
+
+**[GroddDroid: a Gorilla for Triggering Malicious Behaviors](https://hal.inria.fr/hal-01201743/document)**: Dynamic analysis with a GUI tool to simulate user input tricking malware that only
+loads if not in a sandbox. 
 
 **[Mobile and IoT Security](https://docs.google.com/presentation/d/1XiMCVVrzsVfNnWDQdvEGWo7dOgiYekIvid5DE7OGpXs/edit#slide=id.g150544670c_2_31)** Introduction malware, static and dynamic analysis tools, by Dr. Tian.
 
