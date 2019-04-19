@@ -1,4 +1,9 @@
 ## Week of 2019-04-14
+  * Friday
+    * Updated [Scripts](https://github.com/Andreas237/AndroidPolicyAutomation/tree/master/Scripts) to show how the project should look to run the decompile script.
+    * Regex to find leaks in Ibotta:
+      * From `~/Development/ResearchAsst2019/AndroidPolicyAutomation/ExtractedJars/Ibotta_com.ibotta.android` check for HTTP connection found (first "Source") using
+      `grep -n -R "java\.net\.HttpURLConnection" .`
   * Wednesday
     * Read [GroddDroid: a Gorilla for Triggering Malicious Behaviors](http://kharon.gforge.inria.fr/grodddroid.html)
       * Simulates UI input since some malware is loaded dynamically based on UI inputs
