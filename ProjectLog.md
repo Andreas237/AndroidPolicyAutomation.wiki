@@ -1,3 +1,20 @@
+## Week of 2019-04-21
+  * Tuesday:
+    * Sink Analysis
+      * Use `grep -n -R "java\.net\.HttpURLConnection" .` to check if an app is using a URL connection to send data
+      * **LibreVox** use HTTP connection in com/google/android/gms/ads in a number of ways.  *NEXT*: Check if these are caught in the Source/Sink analysis
+      * **Shopkick** uses HttpURLConnection extensively.  *NECT*: check the files it's called in.
+    * Ibotta analysis
+      * *bolts*
+        * Deprecated [Facebook library](https://github.com/facebookarchive/Bolts-Java) for simplifying development.  
+      * *androidx*
+        * Per [this legitimate Google blog](https://android-developers.googleblog.com/2018/05/hello-world-androidx.html) AndroidX is a UX backward compatibility package.
+        * This package is also in **LibreVox** and **Shopkick**, so I am assuming it is a fairly standard package.
+  * Monday:
+    * Ibotta analysis
+      * *Butterknife* is a UI lib that seems uninteresting
+      * *ch* has `GeoHashQuery.java` (part of Firebase?), `geohash.java` (Maven), `BoundingBox.java` (JavaFX API), `WGS84Point.java` which add functionality to make geolocating easier. These seem like they'll be implemented elsewhere to geolocate the user.
+
 ## Week of 2019-04-14
   * Friday
     * Updated [Scripts](https://github.com/Andreas237/AndroidPolicyAutomation/tree/master/Scripts) to show how the project should look to run the decompile script.
