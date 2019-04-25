@@ -103,7 +103,7 @@ java -Xmx1024m -jar ~/Development/Libraries/FlowDroid/soot-infoflow-cmd/target/s
 -a ~/Development/APKs/iRobot_com.irobot.home.apk \
 -p ~/Library/Android/sdk/platforms \
 -s ~/Development/Libraries/FlowDroid/soot-infoflow-android/SourcesAndSinks.txt \
--o ~/Downloads/iRobot_com.txt
+-o ~/Downloads/iRobot_com.xml
 ```
 
 FlowDroid provides a `--help` command

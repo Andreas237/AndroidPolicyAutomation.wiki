@@ -1,7 +1,45 @@
 ## Week of 2019-04-21
+  * Friday
+    * Explore FlowDroid Options:
+      * Mod `--cgalgo CHA`:
+      * Mod `--cgalgo VTA`:
+      * Mod `--cgalgo RTA`:
+      * Mod `--cgalgo SPARK`:
+      * Mod `--cgalgo GEOM`:
+      * Mod path length: when running FlowDroid shows "Running with a maximum access path length of 5" which we should increase..
+  * Thursday
+    * Explore FlowDroid Options **_(Only tested on LibreVox!  Test against other apps to verify leak count)_**:
+      * `sourcesAndSinks.xml`: found **0** leaks in all the apps. Must use `.txt`
+      * Mod `--cgalgo AUTO`: Another XML file. Has a bit more content, not sure why I want it
+        * Mod `--cgalgo CHA`:
+        * Mod `--cgalgo VTA`:
+        * Mod `--cgalgo RTA`:
+        * Mod `--cgalgo SPARK`:
+        * Mod `--cgalgo GEOM`:
+      * Mod `--enablereflection`: follow reflective methods.
+        * Found same number of leaks
+      * Mod `--paths`: Follow taint propogation paths, not just source-sink
+        * Found fewer leaks than when using `--cgalgo AUTO`
+      * Command:
+      ```
+      java -Xmx1024m -jar ~/Development/Libraries/FlowDroid/soot-infoflow-cmd/target/soot-infoflow-cmd-jar-with-dependencies.jar \
+      -a ~/Development/ResearchAsst2019/AndroidPolicyAutomation/APKs/LibriVox_app.librivox.android.apk \
+      -p ~/Library/Android/sdk/platforms \
+      -s ~/Development/Libraries/FlowDroid/soot-infoflow-android/SourcesAndSinks.txt \
+      --enablereflection \
+      --paths \  
+      ```
+  * Wednesday:
+    * Add Extend one source/sink found in RT_News (nothing found means easier to work with).
+      * Formatted all `.xml` files in the *FlowDroid_Output** folder.  See that README for details.
+      * Extracted RT_News
+      * Looked for `manifest.xml`, but it isn't generated using `**dex2jar**`.
+        * `**Apktool**` can get the manifest, so adding that to the decompile script.
+        * Decompiled all the APKs withe the new script.
+      * //TODO: review manifests, find a usage of a manifest permission in the source, add that to the source/sink.
   * Tuesday:
     * Sink Analysis
-      * Use `grep -n -R "java\.net\.HttpURLConnection" .` to check if an app is using a URL connection to send data
+      * Used `grep -n -R "java\.net\.HttpURLConnection" .` to check if an app is using a URL connection to send data
       * **LibreVox** use HTTP connection in com/google/android/gms/ads in a number of ways.  *NEXT*: Check if these are caught in the Source/Sink analysis
       * **Shopkick** uses HttpURLConnection extensively.  *NECT*: check the files it's called in.
     * Ibotta analysis
@@ -207,7 +245,7 @@
 ## Week of 2019-02-25
 * Find "dangerous APIs."
   * [*Permissions*](https://developer.android.com/guide/topics/permissions/overview) are meant to protect user privacy. _"Android apps must request permission to access sensitive user data... Depending on the feature, the system might grant the permission automatically or might prompt the user to approve the request."_
-    * Permissions granted in _mainfest_
+    * Permissions granted in _manifest_
     * Permissions that _"don't pose much risk to user privacy"_ are granted automatically, otherwise the user is prompted.
     * _Dangerous__ permissions like __SEND_SMS__ require explicit permission from the user.
   * Could use [Lint](https://developer.android.com/studio/write/lint) for static Analysis.  It offers security checks and is designed for Android.
