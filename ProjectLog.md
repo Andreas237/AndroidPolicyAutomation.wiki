@@ -1,12 +1,30 @@
+## Week of 2019-04-28
+* Monday
+  * Summary: changing max depth `-md 10` and call graph `--cgalgo CHA`/`--cgalgo RTA` options found leaks in `PACT` which it didn't previously find.  `.dot` files can be fed into [GraphViz](https://graphviz.org/) to generate an image.  How to generate `.dot` files is unknown.
+  * Explore FlowDroid Options:
+    * Mod path length: when running FlowDroid shows "Running with a maximum access path length of 5" which we should increase..
+    * Regerate output for:
+      * RT_News: decompiled, no leaks found
+      * PACT: decompiled, with `-md 10`
+        * `--cgalgo CHA` 1 leak
+        * `--cgalgo VTA` 0 leak
+        * `--cgalgo RTA` 1 leak
+        * `--cgalgo SPARK` 0 leak
+        * `--cgalgo GEOM` 0 leak
+      * Command:
+      ```
+      java -Xmx1024m -jar ~/Development/Libraries/FlowDroid/soot-infoflow-cmd/target/soot-infoflow-cmd-jar-with-dependencies.jar \
+      -a ~/Development/ResearchAsst2019/AndroidPolicyAutomation/APKs/PACT_com.pactforcure.app.apk \
+      -p ~/Library/Android/sdk/platforms \
+      -s ~/Development/Libraries/FlowDroid/soot-infoflow-android/SourcesAndSinks.txt \
+      -md 10 \
+      -process-multiple-dex \
+      --cgalgo RTA \
+      -o ~/Downloads/PACT_com_RTA.xml
+      ```
+        * Options in addition to `-a`, `-p`, `-s` are skipped: `-r`, `-cp`, `-process-multiple-dex`
+
 ## Week of 2019-04-21
-  * Friday
-    * Explore FlowDroid Options:
-      * Mod `--cgalgo CHA`:
-      * Mod `--cgalgo VTA`:
-      * Mod `--cgalgo RTA`:
-      * Mod `--cgalgo SPARK`:
-      * Mod `--cgalgo GEOM`:
-      * Mod path length: when running FlowDroid shows "Running with a maximum access path length of 5" which we should increase..
   * Thursday
     * Explore FlowDroid Options **_(Only tested on LibreVox!  Test against other apps to verify leak count)_**:
       * `sourcesAndSinks.xml`: found **0** leaks in all the apps. Must use `.txt`
@@ -23,7 +41,7 @@
       * Command:
       ```
       java -Xmx1024m -jar ~/Development/Libraries/FlowDroid/soot-infoflow-cmd/target/soot-infoflow-cmd-jar-with-dependencies.jar \
-      -a ~/Development/ResearchAsst2019/AndroidPolicyAutomation/APKs/LibriVox_app.librivox.android.apk \
+      -a ~/Development/ResearchAsst2019/AndroidPolicyAutomation/APKs/RT_News_com.rt.mobile.english.apk \
       -p ~/Library/Android/sdk/platforms \
       -s ~/Development/Libraries/FlowDroid/soot-infoflow-android/SourcesAndSinks.txt \
       --enablereflection \
