@@ -1,4 +1,38 @@
 ## Week of 2019-04-28
+* Wednesday
+  * Doubled the memory and the below command is still crashing, despite working on Monday with half the memory.
+  * Command:
+    ```
+    java -Xmx2048m -jar ~/Development/Libraries/FlowDroid/soot-infoflow-cmd/target/soot-infoflow-cmd-jar-with-dependencies.jar \
+    -a ~/Development/ResearchAsst2019/AndroidPolicyAutomation/APKs/LibriVox_app.librivox.android.apk \
+    -p ~/Library/Android/sdk/platforms \
+    -s ~/Development/Libraries/FlowDroid/soot-infoflow-android/SourcesAndSinks.txt \
+    -sp
+    -md 10 \
+    -process-multiple-dex \
+    --cgalgo RTA \
+    -o ~/Downloads/LibriVox_app.xml
+    ```
+      * Mod: `-sp` maybe sequential processing prevent crashing. Result: 70 sources and 306 sinks; 21 leaks found
+* Tuesday
+  * Modifying `.xml` source-sink to reflect leaks found in the `.txt` version.
+    * Confusion:
+      * First sink in `Ibotta_com.xml`: has `java.io.BufferedOutputStream` but in SourceSink file that doesn't exist.  Can find `java.io.__` with `byte[],int,int` as input types
+      First source in `Ibotta_com.xml`: has `java.net.HttpURLConnection` but in SourceSink file that doesn't exist.
+  * Attempted to find leaks in RT_News app.  With depth `-md 10` and 2048MB of memory the solver ran out of memory.
+  * Command:
+    ```
+    java -Xmx2048m -jar ~/Development/Libraries/FlowDroid/soot-infoflow-cmd/target/soot-infoflow-cmd-jar-with-dependencies.jar \
+    -a ~/Development/ResearchAsst2019/AndroidPolicyAutomation/APKs/RT_News_com.rt.mobile.english.apk \
+    -p ~/Library/Android/sdk/platforms \
+    -s ~/Development/Libraries/FlowDroid/soot-infoflow-android/SourcesAndSinks.txt \
+    --cgalgo RTA \
+    -o ~/Downloads/RT_news.xml
+    ```
+      * Mod: removed call graph portion: completed, but no leaks found
+      * Mod: added `--enablereflection` and `-process-multiple-dex`: completed no leaks found
+      * Mod: added `--cgalgo RTA`, changed `-md 5`: crashed
+      * Mod: removed source-sink, `--enablereflection`, `-md 5`: crashed
 * Monday
   * Summary: changing max depth `-md 10` and call graph `--cgalgo CHA`/`--cgalgo RTA` options found leaks in `PACT` which it didn't previously find.  `.dot` files can be fed into [GraphViz](https://graphviz.org/) to generate an image.  How to generate `.dot` files is unknown.
   * Explore FlowDroid Options:
@@ -13,14 +47,14 @@
         * `--cgalgo GEOM` 0 leak
       * Command:
       ```
-      java -Xmx1024m -jar ~/Development/Libraries/FlowDroid/soot-infoflow-cmd/target/soot-infoflow-cmd-jar-with-dependencies.jar \
-      -a ~/Development/ResearchAsst2019/AndroidPolicyAutomation/APKs/PACT_com.pactforcure.app.apk \
+      java -Xmx2048m -jar ~/Development/Libraries/FlowDroid/soot-infoflow-cmd/target/soot-infoflow-cmd-jar-with-dependencies.jar \
+      -a ~/Development/ResearchAsst2019/AndroidPolicyAutomation/APKs/RT_News_com.rt.mobile.english.apk \
       -p ~/Library/Android/sdk/platforms \
       -s ~/Development/Libraries/FlowDroid/soot-infoflow-android/SourcesAndSinks.txt \
-      -md 10 \
+      -md 5 \
       -process-multiple-dex \
       --cgalgo RTA \
-      -o ~/Downloads/PACT_com_RTA.xml
+      -o ~/Downloads/RT_news_CHA.xml
       ```
         * Options in addition to `-a`, `-p`, `-s` are skipped: `-r`, `-cp`, `-process-multiple-dex`
 
