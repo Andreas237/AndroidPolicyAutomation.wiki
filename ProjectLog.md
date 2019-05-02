@@ -1,4 +1,7 @@
 ## Week of 2019-04-28
+* Thursday
+  * Finished Android UI Udacity course
+  * Picked up where I left off with Android App Dev on Udacity
 * Wednesday
   * Doubled the memory and the below command is still crashing, despite working on Monday with half the memory.
   * Command:
