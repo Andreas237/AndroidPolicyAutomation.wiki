@@ -1,7 +1,12 @@
 ## Week of 2019-04-28
+* Friday
+  * Had the team call
+  * Sent the weekly update
+  * Created a new layout for my app.  need to capture user input per Yuan's suggestion on today's call.
 * Thursday
   * Finished Android UI Udacity course
   * Picked up where I left off with Android App Dev on Udacity
+  * Gather rootkit for Note4 because I can't remember the pin...
 * Wednesday
   * Doubled the memory and the below command is still crashing, despite working on Monday with half the memory.
   * Command:
