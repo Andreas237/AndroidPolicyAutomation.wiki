@@ -1,4 +1,8 @@
 ## Week of 2019-05-12
+* Thursday
+  * Work on getting my Activity to write `get_name.xml` field contents to the DB.
+    * No need to work with content provider (yet)
+    * Need a path from `MainActivity` to `LeakyActivity`.
 * Wednesday
   * Read a [Vogella on Intents](https://www.vogella.com/tutorials/AndroidIntent/article.html)
   * Eventually got the project running.  
