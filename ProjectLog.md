@@ -1,3 +1,9 @@
+## Week of 2019-05-12
+* Wednesday
+  * Read a [Vogella on Intents](https://www.vogella.com/tutorials/AndroidIntent/article.html)
+  * Eventually got the project running.  
+  * Lab closed after my midterm.  Attempted to work from home, but the project won't build. Kotlin-gradle plugin version, Gradle version. Running Android Studio as root solved some of the issues: updates weren't saving due to write permissions.  Strange since studio was opened as the user in the users home directory.
+
 ## Week of 2019-04-28
 * Friday
   * Had the team call
