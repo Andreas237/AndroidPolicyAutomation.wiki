@@ -3,6 +3,9 @@
   * Work on getting my Activity to write `get_name.xml` field contents to the DB.
     * No need to work with content provider (yet)
     * Need a path from `MainActivity` to `LeakyActivity`.
+    * *Read Only Access* flag was set again.  Unsure how this happens
+    * Android documentation on `Button` [here](https://developer.android.com/reference/android/widget/Button) is how I launch my activity.
+    * Added button to page, but am getting an error despite copy pasta from Android docs...
 * Wednesday
   * Read a [Vogella on Intents](https://www.vogella.com/tutorials/AndroidIntent/article.html)
   * Eventually got the project running.  
