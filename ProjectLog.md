@@ -1,3 +1,13 @@
+## Week of 2019-05-19
+* Tuesday: 
+  * Testing FlowDroid build instructions on Kali Laptop
+    * Cloned into FlowDroid and DroidBench
+    * Finding Android Studio SDK installation: `~/Android/Sdk/platforms`
+    * DroidBench folder: `~/Libraries/DroidBench`
+    * FlowDroid folder: `~/Libraries/FlowDroid`
+    * 
+* Monday: Read and worked on my app.  Computer crashed while trying to run it, but it compiles...
+
 ## Week of 2019-05-12
 * Thursday
   * Work on getting my Activity to write `get_name.xml` field contents to the DB.
