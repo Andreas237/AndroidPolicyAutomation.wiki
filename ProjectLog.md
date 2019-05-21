@@ -5,7 +5,11 @@
     * Finding Android Studio SDK installation: `~/Android/Sdk/platforms`
     * DroidBench folder: `~/Libraries/DroidBench`
     * FlowDroid folder: `~/Libraries/FlowDroid`
-    * 
+    * **Project Log** on 2019-03-17 Monday has details on troubleshooting steps.  Going through these
+      * Got SDKs 17-19:  `mvn install`  failed
+      * Running `mvn -DskipTests install`: success; 
+      * tried `export DROIDBENCH=~/Libraries/DroidBench/apks` and `mvn install`:  `mvn install`  failed
+      * Checking out `DroidBench`->`develop` branch and `FlowDroid`->`master` branch: `mvn install` failed
 * Monday: Read and worked on my app.  Computer crashed while trying to run it, but it compiles...
 
 ## Week of 2019-05-12
